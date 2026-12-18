@@ -1,2 +1,5 @@
 # Material que no hace parte del repositorio
 interno/
+
+# Variables de entorno
+.env

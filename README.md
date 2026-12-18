@@ -81,3 +81,140 @@ Ten todo listo antes de empezar: la base de datos arriba y los eventos reproduci
 | Sustentación | 60 % |
 
 En la entrega miramos que funcione, que los resultados sean correctos y que las decisiones estén escritas. En la sustentación, que entiendas lo que entregaste, que razones con claridad cuando algo cambia y que distingas lo que sabes de lo que supones.
+
+
+---
+
+# Solución - Amparo
+
+Aplicación para consultar el estado de cartera de los clientes, procesar los eventos de PagoNorte, visualizar el recaudo mensual e identificar casos que requieren revisión.
+
+## Tecnologías utilizadas
+
+- Node.js
+- TypeScript
+- Express
+- PostgreSQL
+- React
+- Vite
+- CSS
+
+## Requisitos
+
+- Node.js 22.14.0 o versión compatible superior.
+- npm.
+- PostgreSQL instalado y en ejecución.
+
+## Instalación y ejecución
+
+### 1. Base de datos
+
+Crear una base de datos en PostgreSQL llamada `amparo`.
+
+```sql
+CREATE DATABASE amparo;
+```
+
+### 2. Backend
+
+Desde la raíz del proyecto, ingresar a la carpeta backend e instalar las dependencias:
+
+```bash
+cd backend
+npm ci
+```
+
+Crear un archivo `.env` utilizando como referencia `.env.example` y configurar las credenciales de PostgreSQL.
+
+```dotenv
+DB_HOST=localhost
+DB_PORT=5432
+DB_USER=postgres
+DB_PASSWORD=tu_contrasena
+DB_NAME=amparo
+```
+
+Crear las tablas:
+
+```bash
+npm run db:init
+```
+
+Importar los clientes:
+
+```bash
+npm run importar
+```
+
+Iniciar el servidor:
+
+```bash
+npm run dev
+```
+
+El backend estará disponible en:
+
+http://localhost:3000
+
+### 3. Cargar los eventos
+
+Sin detener el backend, abrir otra terminal dentro de la carpeta backend y ejecutar:
+
+```bash
+npm run replay
+```
+
+Este comando carga los eventos originales respetando el orden del archivo JSON.
+
+### 4. Frontend
+
+Abrir otra terminal desde la raíz del proyecto y ejecutar:
+
+```bash
+cd frontend
+npm ci
+npm run dev
+```
+
+Ingresar desde el navegador a:
+
+http://localhost:5173
+
+La fecha de corte inicial es el 18 de noviembre de 2026 y puede cambiarse desde la pantalla.
+
+## Endpoints
+
+| Método | Ruta | Descripción |
+|---|---|---|
+| POST | /eventos | Recibir eventos de PagoNorte |
+| GET | /cartera | Consultar clientes y estados |
+| GET | /cartera/recaudo | Consultar recaudo mensual |
+| GET | /cartera/revision | Consultar casos para revisar |
+
+Las consultas permiten establecer la fecha de corte mediante el parámetro `fechaCorte`.
+
+## Pruebas
+
+Desde la carpeta backend:
+
+```bash
+npm test
+npm run typecheck
+```
+
+Para verificar la compilación del frontend, ejecutar desde su carpeta:
+
+```bash
+npm run build
+```
+
+## Documentación
+
+- `DECISIONES.md`: decisiones tomadas durante el desarrollo.
+- `REVISION.md`: revisión del código de recordatorios por WhatsApp.
+
+## Notas
+
+- Mantener PostgreSQL, el backend y el frontend en ejecución.
+- La configuración está preparada para trabajar en un entorno local.
+- Las credenciales de la base de datos no están incluidas en el repositorio.
